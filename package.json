@@ -4,7 +4,11 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check module/scripts/main.mjs && node --check module/scripts/panel.mjs"
+    "typecheck": "tsc --noEmit",
+    "check": "node --check module/scripts/main.mjs && node --check module/scripts/panel.mjs && npm run typecheck"
   },
-  "devDependencies": { "jsdom": "^26.1.0" }
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "typescript": "^7.0.2"
+  }
 }
