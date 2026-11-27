@@ -1,0 +1,11 @@
+{
+  "QUICKFPS.Title": "Frame rate limit",
+  "QUICKFPS.Current": "Current: {fps} FPS",
+  "QUICKFPS.Unlimited": "Current: unlimited",
+  "QUICKFPS.MaxHint": "60 is unlimited in Maximum performance mode",
+  "QUICKFPS.Unavailable": "Canvas not ready; controls unavailable",
+  "QUICKFPS.Saving": "Applying…",
+  "QUICKFPS.Error": "Could not apply frame rate. Check the current value in Configure Settings.",
+  "QUICKFPS.Preview": "Preview: {fps} FPS",
+  "QUICKFPS.PreviewUnlimited": "Preview: unlimited"
+}

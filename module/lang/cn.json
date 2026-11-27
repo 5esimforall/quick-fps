@@ -1,0 +1,11 @@
+{
+  "QUICKFPS.Title": "帧率上限",
+  "QUICKFPS.Current": "当前：{fps} FPS",
+  "QUICKFPS.Unlimited": "当前：不限帧率",
+  "QUICKFPS.MaxHint": "最高性能模式下 60 档不限帧率",
+  "QUICKFPS.Unavailable": "画布未就绪，暂不可调整",
+  "QUICKFPS.Saving": "正在应用…",
+  "QUICKFPS.Error": "帧率设置失败，请检查配置设定中的当前值。",
+  "QUICKFPS.Preview": "预览：{fps} FPS",
+  "QUICKFPS.PreviewUnlimited": "预览：不限帧率"
+}
