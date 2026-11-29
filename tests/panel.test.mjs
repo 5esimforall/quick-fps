@@ -189,3 +189,51 @@ test('V13 hooks mount existing and newly rendered settings, and sync native chan
     }
   }
 });
+
+test('main entrypoint stringifies format args, delegates settings.set, defaults null maxFPS, and tolerates missing canvas', async () => {
+  const {dom, document, root} = fixture();
+  root.querySelector('.quick-fps').remove();
+  const hooks = new Map();
+  const formatCalls = [], setCalls = [];
+  let fps = null;
+  const mocks = {
+    document, Hooks: {once: (key, fn) => hooks.set(key, fn), on: (key, fn) => hooks.set(key, fn)},
+    game: {
+      settings: {
+        get: (_ns, key) => key === 'maxFPS' ? fps : 3,
+        set: async (ns, key, value) => { setCalls.push([ns, key, value]); fps = value; }
+      },
+      i18n: {
+        localize: key => cn[key],
+        format: (key, data) => { formatCalls.push([key, data]); return cn[key].replace('{fps}', data.fps); }
+      }
+    },
+    ui: {settings: {element: root}, notifications: {error: assert.fail}},
+    CONST: {CANVAS_PERFORMANCE_MODES: {MAX: 3}}
+  };
+  const previous = new Map([...Object.keys(mocks), 'canvas'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  try {
+    delete globalThis.canvas;
+    for (const [key, value] of Object.entries(mocks)) Object.defineProperty(globalThis, key, {value, configurable: true});
+    await import(`../module/scripts/main.mjs?test=${Date.now()}-safe`);
+    hooks.get('ready')();
+    const slider = root.querySelector('input[type="range"]');
+    assert.equal(slider.value, '60');
+    assert.equal(slider.disabled, true);
+    assert.deepEqual(formatCalls, []);
+    Object.defineProperty(globalThis, 'canvas', {value: {app: {renderer: {}}}, configurable: true});
+    fps = 30;
+    hooks.get('canvasReady')();
+    assert.equal(slider.disabled, false);
+    assert.deepEqual(formatCalls.at(-1), ['QUICKFPS.Current', {fps: '30'}]);
+    assert.equal(typeof formatCalls.at(-1)[1].fps, 'string');
+    slider.value = '40';
+    slider.dispatchEvent(new dom.window.Event('change', {bubbles: true}));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(setCalls, [['core', 'maxFPS', 40]]);
+  } finally {
+    for (const [key, descriptor] of previous) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key];
+    }
+  }
+});

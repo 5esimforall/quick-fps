@@ -3,6 +3,7 @@
 /** @typedef {import('../../types/panel.d.ts').FPSPanelOptions} FPSPanelOptions */
 /** @typedef {import('../../types/panel.d.ts').FPSPanel} FPSPanel */
 /** @typedef {import('../../types/panel.d.ts').MountTarget} MountTarget */
+/** @typedef {import('../../types/panel.d.ts').MountTargetLike} MountTargetLike */
 
 /** @type {readonly FPSPreset[]} */
 export const PRESETS = Object.freeze([10, 20, 30, 40, 50, 60]);
@@ -76,8 +77,10 @@ export function createFPSPanel({document, settings, localize, format, canApply, 
 
   /** @param {MountTarget} html */
   function mount(html) {
-    const candidate = /** @type {any} */ (html);
-    const root = /** @type {ParentNode | undefined} */ (candidate?.querySelector ? candidate : candidate?.[0]);
+    if (!html || typeof html !== 'object') return false;
+    const root = 'querySelector' in html && typeof html.querySelector === 'function'
+      ? /** @type {ParentNode} */ (html)
+      : /** @type {MountTargetLike} */ (html)[0];
     const anchor = root?.querySelector('section.settings button[data-app="configure"]');
     if (!root || !anchor) return false;
     // Re-render and pop-out safe: one panel per settings application.
