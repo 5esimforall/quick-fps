@@ -2,7 +2,7 @@
   "id": "quick-fps",
   "title": "Quick FPS · 一键帧率",
   "description": "在游戏设置侧栏一键切换当前客户端的帧率上限。使用 Foundry 原生设置，不修改画质或其他玩家的配置。",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "compatibility": {
     "minimum": "13",
     "verified": "13.351",
