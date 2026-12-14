@@ -21,9 +21,9 @@
 ## 开发与验证
 
 ```sh
-npm ci
-npm test
-npm run check
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run check
 ```
 
 自动测试覆盖 DOM 布局、六档保存、拖动预览与松手保存、重复渲染、弹窗同步、快速连续更改、异常恢复、外部设置同步、最高性能模式、语言文件与 V13 钩子。自动测试使用模拟的 Foundry 环境，不等同实机验收。
